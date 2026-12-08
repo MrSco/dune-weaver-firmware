@@ -15,6 +15,7 @@ on:
   push:
     branches: ["**"]
   pull_request:
+  workflow_dispatch: # started by sync-upstream.yml for its sync branches
 
 jobs:
   tests:

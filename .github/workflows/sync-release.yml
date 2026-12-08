@@ -1,0 +1,60 @@
+name: Release after upstream sync
+
+# When a `sync/upstream-<tag>` pull request (opened by sync-upstream.yml) is merged
+# into mini-unipolar, tag the merge commit `<tag>-mini.N` and run the Mini release
+# workflow (release-mini.yml) on it. N starts at 1 for each upstream version.
+#
+# The tag is pushed with GITHUB_TOKEN, which starts no workflows, so the release
+# workflow is started explicitly with workflow_dispatch.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [mini-unipolar]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  release:
+    if: github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'sync/upstream-')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: tuanchris/dune-weaver-firmware
+      BR: ${{ github.event.pull_request.head.ref }}
+      SHA: ${{ github.event.pull_request.merge_commit_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+
+      - name: Tag the merge
+        id: tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --quiet --tags --force origin
+          UP="${BR#sync/upstream-}"
+          N=1
+          while git rev-parse -q --verify "refs/tags/$UP-mini.$N" >/dev/null; do N=$((N + 1)); done
+          TAG="$UP-mini.$N"
+
+          PREV=$(git describe --tags --abbrev=0 --match 'v*-mini.*' "$SHA^1" 2>/dev/null || true)
+          {
+            echo "Syncs the Mini with upstream Dune Weaver firmware $UP${PREV:+ (previous Mini release: $PREV)}."
+            echo "Upstream release notes: https://github.com/$UPSTREAM/releases/tag/$UP"
+            echo
+            echo "Upstream changes:"
+            git log --no-merges --format='- %s' "$SHA^1..$SHA^2" | { grep -v '^- Track v.* release artifacts$' || true; } | head -60
+          } > notes.txt
+
+          git tag -a "$TAG" "$SHA" -m "Mini firmware $TAG" -m "$(cat notes.txt)"
+          git push origin "refs/tags/$TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Tagged $TAG at $SHA"
+
+      - name: Start the Mini release build
+        run: gh workflow run release-mini.yml --ref mini-unipolar -f tag="${{ steps.tag.outputs.tag }}"

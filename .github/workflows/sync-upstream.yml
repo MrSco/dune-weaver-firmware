@@ -1,0 +1,150 @@
+name: Sync upstream
+
+# Weekly (and on demand): keep this fork in step with tuanchris/dune-weaver-firmware.
+#
+#   1. Fast-forward the fork's `main` to upstream `main` (it carries no fork commits).
+#   2. If upstream has published a release that `mini-unipolar` does not contain yet,
+#      merge that release tag into a `sync/upstream-<tag>` branch and open a pull
+#      request into `mini-unipolar`. CI builds the branch; the PR shows the result.
+#      If the merge conflicts, open an issue listing the conflicting files instead.
+#
+# Merging the PR (use "Create a merge commit", not squash) runs sync-release.yml,
+# which tags `<tag>-mini.N` and publishes the Mini release.
+#
+# Token: the built-in GITHUB_TOKEN cannot push commits that change files under
+# .github/workflows/, which upstream edits now and then. Add a fine-grained
+# personal access token for this repo as the secret SYNC_TOKEN (Contents, Pull
+# requests and Workflows: read and write) and those syncs go through too; without
+# it, such a sync opens an issue asking for a manual merge.
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: "Upstream release tag to sync (default: upstream's latest release)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: tuanchris/dune-weaver-firmware
+  BASE: mini-unipolar
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+      HAVE_PAT: ${{ secrets.SYNC_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - name: Fetch upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream "https://github.com/$UPSTREAM.git"
+          git fetch --quiet --tags upstream
+
+      - name: Fast-forward fork main to upstream main
+        run: |
+          if git push origin "refs/remotes/upstream/main:refs/heads/main" 2>push.err; then
+            echo "main: up to date with upstream"
+          else
+            cat push.err
+            echo "::warning::Could not fast-forward main to upstream/main (see log above)."
+          fi
+
+      - name: Find the upstream release to sync
+        id: pick
+        run: |
+          TAG="${{ github.event.inputs.upstream_tag }}"
+          [ -n "$TAG" ] || TAG=$(gh release view -R "$UPSTREAM" --json tagName -q .tagName)
+          git rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null \
+            || { echo "::error::upstream tag $TAG not found"; exit 1; }
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "branch=sync/upstream-$TAG" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor "refs/tags/$TAG" HEAD; then
+            echo "$BASE already contains upstream $TAG; nothing to do."
+            echo "todo=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          OPEN=$(gh pr list --state open --head "sync/upstream-$TAG" --json number -q '.[0].number')
+          if [ -n "$OPEN" ]; then
+            echo "PR #$OPEN for $TAG is already open; nothing to do."
+            echo "todo=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "todo=yes" >> "$GITHUB_OUTPUT"
+
+      - name: Merge, push and open a pull request
+        if: steps.pick.outputs.todo == 'yes'
+        env:
+          TAG: ${{ steps.pick.outputs.tag }}
+          BR: ${{ steps.pick.outputs.branch }}
+        run: |
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          # Report a sync that needs a human, once per upstream tag.
+          needs_manual() {
+            TITLE="Upstream $TAG needs a manual merge into $BASE"
+            if [ -z "$(gh issue list --state open --search "\"$TITLE\" in:title" --json number -q '.[0].number')" ]; then
+              printf '%s\n\n%s\n\nRun: %s\n' "$1" "$2" "$RUN_URL" > issue.md
+              gh issue create --title "$TITLE" --body-file issue.md
+            fi
+            echo "::warning::$TITLE"
+          }
+
+          git checkout -q -B "$BR"
+          if ! git merge --no-ff --no-edit -m "Merge upstream $TAG into $BASE" "refs/tags/$TAG" >merge.log 2>&1; then
+            cat merge.log
+            FILES=$(git diff --name-only --diff-filter=U | sed 's/^/- `/; s/$/`/')
+            git merge --abort
+            needs_manual "Merging upstream \`$TAG\` into \`$BASE\` conflicts in:" "$FILES"
+            exit 0
+          fi
+
+          if ! git push --force origin "HEAD:refs/heads/$BR" 2>push.err; then
+            cat push.err
+            if grep -qi "workflow" push.err && [ "$HAVE_PAT" != "true" ]; then
+              needs_manual "Upstream \`$TAG\` changes files under \`.github/workflows/\`, which the built-in Actions token cannot push." \
+                "Merge it by hand, or add a \`SYNC_TOKEN\` secret (see the header of \`.github/workflows/sync-upstream.yml\`) and re-run this workflow."
+              exit 0
+            fi
+            exit 1
+          fi
+
+          PREV=$(git describe --tags --abbrev=0 --match 'v*-mini.*' "origin/$BASE" 2>/dev/null || true)
+          {
+            echo "Merges upstream release [\`$TAG\`](https://github.com/$UPSTREAM/releases/tag/$TAG) into \`$BASE\`. The merge was clean."
+            echo
+            echo "Upstream changes since the last Mini sync:"
+            echo
+            git log --no-merges --format='- %s' "origin/$BASE..refs/tags/$TAG" | { grep -v '^- Track v.* release artifacts$' || true; } | head -60
+            echo
+            echo "CI builds this branch; wait for it to pass before merging."
+            echo
+            echo "**Merge with \"Create a merge commit\"** (not squash or rebase): the next sync checks whether this tag is already in \`$BASE\` by commit history."
+            echo "Merging publishes the release \`${TAG}-mini.N\` (see \`sync-release.yml\`)."
+            if [ -n "$PREV" ]; then echo; echo "Previous Mini release: \`$PREV\`."; fi
+          } > pr.md
+          gh pr create --base "$BASE" --head "$BR" --title "Sync upstream $TAG" --body-file pr.md
+
+          # Pushes made with GITHUB_TOKEN start no workflows, so start CI on the branch.
+          if [ "$HAVE_PAT" != "true" ]; then
+            GH_TOKEN="${{ github.token }}" gh workflow run ci.yml --ref "$BR"
+          fi
