@@ -101,7 +101,16 @@ void make_settings() {
     // job never re-homes -- so writing them during a pause cannot touch the job
     // in flight.  (Aligning the orientation is a different matter: that JOGS
     // via $Sand/Goto, which requires Idle -- see SandApi::goTo.)
-    homing_mode = holdOk(new EnumSetting("Sand homing mode", EXTENDED, WG, NULL, "Sand/HomingMode", HomingSensor, &homingModeOptions));
+    // The Dune Weaver Mini has no homing sensors, so it defaults to "crash":
+    // with "sensor", a Mini whose saved settings were wiped (a full USB flash)
+    // takes its current ball position as center and circles there.
+#ifdef DW_MINI
+    constexpr int8_t defaultHomingMode = HomingCrash;
+#else
+    constexpr int8_t defaultHomingMode = HomingSensor;
+#endif
+    homing_mode =
+        holdOk(new EnumSetting("Sand homing mode", EXTENDED, WG, NULL, "Sand/HomingMode", defaultHomingMode, &homingModeOptions));
 
     // Theta zero offset in degrees (UI "Sensor Offset"); applied at home time by
     // both homing modes -- see protocol_main_loop in Protocol.cpp.
