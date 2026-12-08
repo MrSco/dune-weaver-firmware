@@ -60,8 +60,8 @@ namespace SandStatus {
         //   remaining = elapsed * (1 - progress) / progress
         //   finish    = <client's own clock>-now + remaining
         // Monotonic (esp_timer), so it is immune to the device's timezone/RTC.
-        // It is raw wall-clock and keeps counting through a mid-pattern hold, so
-        // the client must gate ETA on state == "Run" and progress above a small
+        // It stands still through a mid-pattern hold (HoldClock, v0.2.9+), as does
+        // progress, so the client must gate ETA on state == "Run" and progress above a small
         // floor (~0.03) to avoid the divide-by-near-zero blow-up early on.
         long elapsed = -1;
 
@@ -79,7 +79,7 @@ namespace SandStatus {
         bool        has_led        = false;
         const char* led_effect     = "off";    // $LED/Effect: what the user chose
         const char* led_active     = nullptr;  // what the strip is really showing; null = same as led_effect
-        const char* led_override   = nullptr;  // why they differ: "idle"|"run"|"quiet"; omitted if null
+        const char* led_override   = nullptr;  // why they differ: "idle"|"run"|"quiet"|"timeout"; omitted if null
         int         led_brightness = 0;
         bool        led_rgbw       = false;    // color_order has a W slot (SK6812 RGBW etc.)
 

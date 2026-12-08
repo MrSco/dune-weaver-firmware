@@ -33,7 +33,7 @@ curl "$B/sand_status"        # state, kinematics, theta, rho, feed, feed_overrid
                              #   playlist{active,index,total,name,next,last,clearing,quiet,pause_remaining,pause_total}, led{}
                              #   pause_remaining/pause_total = sec left / full length of between-patterns pause
                              #   (both -1 if not pausing); bar fill = (pause_total-pause_remaining)/pause_total
-                             #   elapsed = sec since pattern started (-1 if idle); ETA: remaining = elapsed*(1-progress)/progress,
+                             #   elapsed = sec the pattern has run, pauses left out (v0.2.9+; -1 if idle); ETA: remaining = elapsed*(1-progress)/progress,
                              #   finish = client_now + remaining. Monotonic (not a timestamp); gate on state=="Run" & progress>~0.03.
                              #   next = shuffle-aware "up next" (while clearing=true it's THIS item's own pattern,
                              #     the one the clear is preparing for; otherwise the following item);
@@ -47,9 +47,16 @@ curl "$B/sand_playlists"     # JSON array of /playlists/*.txt
 curl "$B/sand_settings"      # JSON of all app settings (speed, LED, playlist, quiet hours)
 curl "$B/sand_bootlog"       # plain-text boot log ($SS); after a PANIC reset it still holds the
                              #   previous boot's log (RTC RAM) -> the on-device crash breadcrumb
-curl "$B/sand_log"           # rolling session log (last ~8KB, [+uptime_s] prefixed): playlist end
-                             #   reasons, SD errors, alarms. RAM-only, lost on reboot
-curl "$B/sand_coredump"      # last crash: task, PC, backtrace addrs (survives reboot; ?erase=1 clears)
+curl "$B/sand_log"           # rolling session log (last ~8KB, "[+uptime_s] @epoch" once the clock is set): playlist end
+                             #   reasons, SD errors, alarms. Sessions before a warm reset (panic,
+                             #   watchdog, $Bye, OTA) come first, as "prev [+N] ..." lines above a
+                             #   "=== reboot (<reason>) ===" line; a power cycle clears them
+curl "$B/crash-0.log"        # the log from before the last panic/watchdog/brownout reset, saved to
+                             #   littlefs at the next boot (crash-1.log, crash-2.log = older); 404 = none
+curl "$B/command?plain=\$Log/SD=ON"   # also append the log to the SD card (default OFF), at idle only,
+curl "$B/sd/logs/dw.log"     #   at most once a minute; rotates at 256 KB to dw.1.log. Survives power
+                             #   cuts, but a cut DURING an append can damage the card's FAT
+curl "$B/sand_coredump"      # last crash: task, PC, backtrace addrs (survives reboot; ?erase=1 clears; empty through v0.2.9)
 # decode: ~/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-addr2line \
 #           -pfiaC -e .pio/build/sandtable/firmware.elf <backtrace addrs>
 ```
@@ -176,11 +183,11 @@ rate = `feed * feed_override / 100`.
 
 ---
 
-## LEDs (only if `leds:` is configured; this table: 49 px on gpio.18, RGB)
+## LEDs (only if `leds:` is configured; this table: 49 px on gpio.32, RGB)
 
 ```bash
 curl "$B/command?plain=\$LED/Effect=fire"        # see effect list below
-curl "$B/command?plain=\$LED/Palette=ocean"      # recolors the hue-cycling effects
+curl "$B/command?plain=\$LED/Palette=ocean"      # default, or one of 67 palettes (list below)
 curl "$B/command?plain=\$LED/Color=FF0000"       # primary color, RRGGBB hex
 curl "$B/command?plain=\$LED/Color2=0040FF"      # secondary color (used by 'gradient')
 curl "$B/command?plain=\$LED/Brightness=80"      # 0..255, master over every effect
@@ -215,54 +222,82 @@ WLED's "manual only"), `brighter` (W=min(R,G,B), RGB untouched), `accurate`
 onto the white die), `max` (W=max(R,G,B)). Ignored on 3-byte strips;
 `/sand_status` `led.rgbw` tells a client whether it applies.
 
-Palettes (`$LED/Palette=<name>`): `rainbow ocean lava forest party cloud heat sunset`.
-`rainbow` is the classic wheel (default). The rest recolor every effect whose "Uses"
-column below says **auto-hue** — e.g. `Palette=ocean` gives an ocean `colorloop`,
-`sinelon`, `juggle`, `colorwaves`, etc.
+Palettes (`$LED/Palette=<name>`), WLED's model: `default` (WLED's "Default") keeps
+each effect's own colors — the color wheel for the **auto-hue** effects, Color/Color2
+for the color effects, the built-in colors of `fire`, `pacifica` and `aurora`. Any
+other palette recolors every effect except `static`, `pride`, `police` and `ball`: the
+auto-hue ones draw from it, the color effects take it **in place of Color** (Color2
+stays), e.g. `Palette=ocean` gives an ocean `colorloop`, `breathe`, `theater`, `fire`.
+`rainbow` is the old name of `default` and is still accepted (older apps send it);
+WLED's "Rainbow" palette is `spectrum`.
 
-Effects (`$LED/Effect=<name>`):
+Ours: `ocean lava forest party cloud heat sunset`. WLED's (v0.15 data, its order;
+WLED's "Sunset" is `sunset_real`, "Red & Blue" is `red_blue`): `spectrum`, `rainbow_bands`, `sunset_real`, `rivendell`, `breeze`, `red_blue`, `yellowout`, `analogous`, `splash`, `pastel`, `sunset_2`, `beech`, `vintage`, `departure`, `landscape`, `beach`, `sherbet`, `hult`, `hult_64`, `drywet`, `jul`, `grintage`, `rewhi`, `tertiary`, `fire`, `icefire`, `cyane`, `light_pink`, `autumn`, `magenta`, `magred`, `yelmag`, `yelblu`, `orange_teal`, `tiamat`, `april_night`, `orangery`, `c9`, `sakura`, `aurora`, `atlantica`, `c9_2`, `c9_new`, `temperature`, `aurora_2`, `retro_clown`, `candy`, `toxy_reaf`, `fairy_reaf`, `semi_blue`, `pink_candy`, `red_reaf`, `aqua_flash`, `yelblu_hot`, `lite_light`, `red_flash`, `blink_red`, `red_shift`, `red_tide`, `candy2`.
+
+`/sand_settings` reports `"LED/Palettes"` (read-only, the palette count) on firmware
+that has these; older firmware has only the first eight (`rainbow` = id 0) and
+applies them to the auto-hue effects only. Tables: `FluidNC/src/LedPalettes.h`,
+generated with the app's copy by `tools/gen_led_palettes.py`. The palette now lives
+under NVS key `LED/Palette2` (moved once from `LED/Palette` at boot): firmware up to
+v0.2.2 indexes its 7-entry table with the raw stored id, so a WLED palette left in
+the old key would crash a table downgraded to it.
+
+Effects (`$LED/Effect=<name>`). **· palette** = a picked palette replaces that color:
 
 | Name | What it does | Uses |
 |------|--------------|------|
 | `off`       | all pixels dark                                         | — |
 | `static`    | solid fill                                              | Color |
 | `rainbow`   | full color wheel spread around the ring, rotating       | auto-hue |
-| `breathe`   | solid color pulsing in brightness on a sine             | Color |
+| `breathe`   | solid color pulsing in brightness on a sine             | Color · palette |
 | `colorloop` | whole ring one hue, slowly cycling through the wheel    | auto-hue |
-| `theater`   | lit pixels with a dark gap, marching (theater chase)    | Color |
-| `scan`      | short bar sweeps back and forth with a trail (Cylon)    | Color |
-| `running`   | sine peaks of the color sliding around the ring         | Color |
-| `sine`      | sine bands of the color drifting                        | Color |
-| `gradient`  | scrolling blend between the two colors                  | Color + Color2 |
+| `theater`   | lit pixels with a dark gap, marching (theater chase)    | Color · palette |
+| `scan`      | short bar sweeps back and forth with a trail (Cylon)    | Color · palette |
+| `running`   | sine peaks of the color sliding around the ring         | Color · palette |
+| `sine`      | sine bands of the color drifting                        | Color · palette |
+| `gradient`  | scrolling blend between the two colors                  | Color + Color2 · palette |
 | `sinelon`   | moving dot with a fading trail and shifting hue         | auto-hue |
 | `twinkle`   | random pixels light then fade out                       | auto-hue |
-| `sparkle`   | dim base color with one white spark that jumps          | Color |
-| `fire`      | Fire2012 1D flame (heat diffusion + sparks)             | heat palette |
-| `candle`    | warm global flicker                                     | Color |
-| `meteor`    | bright head sweeping the ring, random-decay trail       | Color |
-| `bouncing`  | a few balls bouncing under gravity                      | Color |
-| `wipe`      | color-wipe from one end, alternating the two colors     | Color + Color2 |
-| `dualscan`  | two short bars sweeping the ring (one per color)        | Color + Color2 |
+| `sparkle`   | dim base color with one white spark that jumps          | Color · palette |
+| `fire`      | Fire2012 1D flame (heat diffusion + sparks)             | heat palette · palette |
+| `candle`    | warm global flicker                                     | Color · palette |
+| `meteor`    | bright head sweeping the ring, random-decay trail       | Color · palette |
+| `bouncing`  | a few balls bouncing under gravity                      | Color · palette |
+| `wipe`      | color-wipe from one end, alternating the two colors     | Color + Color2 · palette |
+| `dualscan`  | two short bars sweeping the ring (one per color)        | Color + Color2 · palette |
 | `juggle`    | several sine dots of different colors, fading trails    | auto-hue |
 | `multicomet`| several comets chasing at different speeds              | auto-hue |
 | `glitter`   | rainbow base with random white sparks                   | auto-hue |
-| `dissolve`  | pixels randomly flip color↔color2, hold, then reverse   | Color + Color2 |
+| `dissolve`  | pixels randomly flip color↔color2, hold, then reverse   | Color + Color2 · palette |
 | `ripple`    | expanding rings from random centers, decaying           | auto-hue |
-| `drip`      | droplets fall and splash                                | Color |
-| `lightning` | random bright strikes over darkness                     | white |
+| `drip`      | droplets fall and splash                                | Color · palette |
+| `lightning` | random bright strikes over darkness                     | white · palette |
 | `fireworks` | random colored bursts that fade                         | auto-hue |
 | `plasma`    | interfering sine waves through the color wheel          | auto-hue |
-| `heartbeat` | double-pulse "lub-dub" brightness                       | Color |
-| `strobe`    | brief full-strip flashes                                | Color |
+| `heartbeat` | double-pulse "lub-dub" brightness                       | Color · palette |
+| `strobe`    | brief full-strip flashes                                | Color · palette |
 | `police`    | alternating red / blue halves                           | red/blue |
-| `chase`     | bright dot(s) running over a dim background             | Color + Color2 |
-| `railway`   | alternate pixels swap the two colors, with a shimmer    | Color + Color2 |
-| `pacifica`  | layered scrolling ocean with whitecaps                  | built-in ocean |
-| `aurora`    | drifting green/purple curtains                          | built-in aurora |
+| `chase`     | bright dot(s) running over a dim background             | Color + Color2 · palette |
+| `railway`   | alternate pixels swap the two colors, with a shimmer    | Color + Color2 · palette |
+| `pacifica`  | layered scrolling ocean with whitecaps                  | built-in ocean · palette |
+| `aurora`    | drifting green/purple curtains                          | built-in aurora · palette |
 | `pride`     | flowing rainbow with brightness waves                   | rainbow |
 | `colorwaves`| pride, but colored from the active palette              | auto-hue |
 | `bpm`       | palette sweep pulsed by a beat                          | auto-hue |
 | `ball`      | smooth blob tracking the sand ball's angle over a background | Color + Color2 + Size/Direction/Align |
+
+**WLED effects** (`$LED/Effect=<name>`, firmware with `"LED/Palettes"` in `/sand_settings`):
+114 more, ported from WLED v0.15.3 (`FluidNC/src/WledFx/`; names are WLED's,
+lowercased with `_`). Speed and Intensity mean what WLED's two sliders mean for each; WLED's
+extra sliders/checkboxes run at the effect's WLED default; Color = WLED's color 1, Color2 =
+its color 2 (WLED's default is black: set Color2 `000000` for WLED's look), and
+`$LED/Palette=default` is WLED's Default palette. Not ported: the audio-reactive effects (no
+microphone), Scrolling Text (fonts), and WLED 0.16's particle-system effects (heap).
+
+1D (83): `blink` `wipe_random` `random_colors` `sweep` `dynamic` `fade` `theater_rainbow` `saw` `dissolve_rnd` `sparkle_dark` `sparkle_plus` `strobe_rainbow` `strobe_mega` `blink_rainbow` `android` `chase_random` `chase_rainbow` `chase_flash` `chase_flash_rnd` `rainbow_runner` `colorful` `traffic_light` `sweep_random` `chase_2` `stream` `scanner` `lighthouse` `rain` `tetrix` `fire_flicker` `loading` `rolling_balls` `fairy` `two_dots` `fairytwinkle` `running_dual` `chase_3` `tri_wipe` `tri_fade` `icu` `scanner_dual` `stream_2` `oscillate` `palette` `fill_noise` `noise_1` `noise_2` `noise_3` `noise_4` `colortwinkles` `lake` `meteor_smooth` `twinklefox` `twinklecat` `halloween_eyes` `solid_pattern` `solid_pattern_tri` `spots` `spots_fade` `fireworks_starburst` `fireworks_1d` `sinelon_dual` `sinelon_rainbow` `popcorn` `percent` `ripple_rainbow` `candle_multi` `solid_glitter` `sunrise` `phased` `twinkleup` `noise_pal` `phased_noise` `flow` `chunchun` `dancing_shadows` `washing_machine` `blends` `tv_simulator` `dynamic_smooth` `perlin_move` `flow_stripe` `wavesins`
+
+2D (31, drawn on a 16x16 matrix; the strip shows its outline -- a ring its inscribed
+circle, a rectangle its border): `rotozoomer` `spaceships` `crazy_bees` `ghost_rider` `blobs` `drift_rose` `distortion_waves` `noise2d` `firenoise` `squared_swirl` `dna` `matrix` `metaballs` `pulser` `drift` `sun_radiation` `colored_bursts` `julia` `game_of_life` `tartan` `polar_lights` `lissajous` `frizzles` `plasma_ball` `hiphotic` `sindots` `dna_spiral` `black_hole` `soap` `octopus` `waving_cell`
 
 `Brightness` is a master scale applied over whatever the effect produces.
 `Speed` and `Intensity` mirror **WLED's two effect sliders** (checked against WLED
@@ -358,6 +393,11 @@ curl "$B/command?plain=\$LED/RunEffect=fire"     # while Run/Jog/Home
 curl "$B/command?plain=\$LED/IdleEffect=breathe" # while Idle/Hold
 #   values: none | <any effect name from the table above>
 curl "$B/command?plain=\$LED/IdleEffect=none"    # stop overriding while idle
+
+# Turn the LEDs off after N minutes with nothing playing (0 = never, max 1440)
+curl "$B/command?plain=\$LED/IdleTimeout=30"
+#   counts while Idle (a playlist's between-patterns pause too); a paused pattern holds it;
+#   any /sand_led write (or a pattern starting) lights them again and restarts the timer
 ```
 
 A hook set to `off` keeps the strip dark for as long as the table is in that state —
@@ -370,7 +410,8 @@ which one is winning:
 curl -s "$B/sand_status" | python3 -c 'import json,sys; d=json.load(sys.stdin)["led"]; print(d)'
 #   {"effect": "rainbow", "active": "off", "override": "idle", "brightness": 40}
 #   active  = what the strip is really showing
-#   override= "idle"/"run" (a state hook) or "quiet" (Still Sands); absent = nothing
+#   override= "idle"/"run" (a state hook), "quiet" (Still Sands) or "timeout"
+#             ($LED/IdleTimeout); absent = nothing
 curl -s "$B/sand_settings" | grep -i 'LED/IdleEffect\|LED/RunEffect\|Sands/'
 ```
 
@@ -485,6 +526,9 @@ curl -F "path=/patterns" -F "/patterns/index.jsonS=$(wc -c < /tmp/index.json)" \
 
 Upload/file-op failures return a real HTTP error (503 fs-inaccessible, 507 no space,
 500 other) with `error:{code,message}` in the JSON — see API.md "File-op errors".
+Uploads (`/upload`, `/files`) are refused with `409 busy: the table is running` while a
+pattern runs, is paused, homes or jogs (since v0.2.8), before the body is read: the client
+may see a connection reset instead. Stop the table first.
 `fopen` won't create directories: `createdir` first when uploading into a new subfolder
 (`curl "$B/upload?action=createdir&filename=sub&path=/patterns"`).
 
@@ -513,10 +557,9 @@ curl "$B/command?plain=\$/macros/startup_line0"   # read a config value at runti
 
 When `$Sand/Password` is set, **control** routes need the key (`?key=` or an
 `X-Sand-Key` header) and answer **401** without it; **reads stay open**
-(`/sand_status`, `/sand_patterns`, logs, `/wifi_status`, file downloads). Telnet
-is **off by default** (`$Telnet/Enable=ON` to enable) and refuses clients while
-locked; ArduinoOTA needs the same password (applies on next
-boot). Serial over USB is never gated — that's the recovery path. Full route
+(`/sand_status`, `/sand_patterns`, logs, `/wifi_status`, file downloads). HTTP is
+the only network control surface (no telnet, no espota). Serial over USB is never
+gated — that's the recovery path. Full route
 split: API.md → "Security / constraints".
 
 ```bash
@@ -567,6 +610,17 @@ curl "$B/command?plain=\$WiFi/ApFallbackMin"      # minutes down before the hots
 curl "$B/command?plain=\$WiFi/ApFallbackMin=10"   # default 10; 0 = never raise it
 ```
 
+### Network protection
+
+```bash
+curl "$B/command?plain=\$Net/FilterStats"   # passed/dropped per class, emergency drops, rx frames, failed allocs
+curl "$B/command?plain=\$Net/Filter=OFF"    # NVS, default ON: rate-limits pings/scans/UDP noise (Idle only)
+```
+
+The table also watches its own link: 60 s with no frames while "connected" → ARP the
+gateway → reconnect → restart (logged as `WiFi: …`). One panic reboots into the real
+config; only a second panic in a row falls back to Test Drive.
+
 ### Renaming the table
 
 `$Hostname` is the table's name on the network: `<name>.local`, the DHCP name the
@@ -616,16 +670,11 @@ The firmware may pause discovery on its own under memory pressure — look for
 
 ---
 
-## Live status stream (single client, WebSocket on port 82)
+## Live status
 
-```
-$RI=<ms>   set this channel's auto-report interval (min 50ms) -> <state|MPos:...> frames
-?          one-shot status report
-```
-
+No stream: poll `/sand_status` (~1 Hz; see POLLING.md). The table has no WebSocket.
 App rule of thumb: read via `/sand_*`, act via `/command` + `/sand_*` routes, fetch
-files via `/sd/...` (all stateless/multi-client); reserve the WebSocket for one
-"active controller" wanting smooth high-rate live status.
+files via `/sd/...` (all stateless/multi-client).
 
 ---
 
@@ -635,4 +684,4 @@ files via `/sd/...` (all stateless/multi-client); reserve the WebSocket for one
   server** (needs a physical reset). Use `/sand_patterns` instead.
 - **Raw realtime/control bytes in the `/command` query** (e.g. `%9F`, `%18`) — a
   high byte breaks the URL parser and **wedges the single-threaded web server**.
-  Use the dedicated routes (`/sand_stop`, `/sand_pause`, `/sand_feed`) or the WebSocket.
+  Use the dedicated routes (`/sand_stop`, `/sand_pause`, `/sand_feed`).

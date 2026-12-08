@@ -104,7 +104,10 @@ bool WebServer::_parseRequest(WiFiClient& client) {
     url = url.substring(0, hasSearch);
   }
   _currentUri = url;
+  _uploadRefused = false;  // DW fork: see setUploadGate()
   _chunked = false;
+  _chunkLen = 0;  // DW fork: drop chunk data an aborted response left buffered
+  _drainBudget = kDrainBudgetMs;  // DW fork: fresh backpressure budget per request
   _clientContentLength = 0;  // not known yet, or invalid
 
   HTTPMethod method = HTTP_ANY;
@@ -228,6 +231,12 @@ bool WebServer::_parseRequest(WiFiClient& client) {
     } else {
       // it IS a form
       _parseArguments(searchStr);
+      // DW fork: refused before a byte of the body is read; _handleRequest()
+      // answers 409. See setUploadGate().
+      if (_uploadGate && _uploadGate(_currentUri)) {
+        _uploadRefused = true;
+        return true;
+      }
       if (!_parseForm(client, boundaryStr, _clientContentLength)) {
         return false;
       }
