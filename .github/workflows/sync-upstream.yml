@@ -45,6 +45,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ secrets.SYNC_TOKEN || github.token }}
+      # Pin gh to this fork. The job adds a git remote named `upstream`, and gh
+      # prefers that remote as its default repo, so without this `gh pr create`
+      # targeted tuanchris/dune-weaver-firmware ("Resource not accessible by
+      # integration") and `gh pr list`/`gh issue list` searched upstream.
+      GH_REPO: ${{ github.repository }}
       HAVE_PAT: ${{ secrets.SYNC_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
