@@ -33,7 +33,13 @@ table exists: the **DWG "Desert Compass"**.)
   (`macros: startup_line0: $Sand/Home` — the mode-aware home that honors
   `$Sand/HomingMode` + `$Sand/ThetaOffset`, preferred over raw `$H` which always
   does sensor homing; `after_homing` re-centers to 0,0). Crash/sensorless homing
-  is **not** implemented.
+  is **not** implemented. `$Sand/HomeOnBoot=OFF` (NVS, default ON) skips a homing
+  startup line; ON homes at boot even with none (`protocol_run_startup_lines`).
+  First Weave's config homes **both** axes positive with the switches still on
+  `limit_neg_pin` (the Y sensor sits at full extension), so upstream's PrePulloff
+  (side picked by which pin reads active) drove an already-made switch further in,
+  rho into its hard stop. The DW fork backs off against the homing direction
+  (`Machine/HomingNudge.h`, unit-tested) by 2 x `pulloff_mm`, once, then alarms.
 - **LEDs**: 49 WS2812 on `gpio.32`, the S pin of the J18 TTL header (owner,
   2026-11-28; the strip's 12 V and GND go on the same header), color order
   **RGB**, via RMT (channel 6 with 2 memory blocks — refill-ISR slack against
@@ -42,7 +48,10 @@ table exists: the **DWG "Desert Compass"**.)
   only the **default** of the NVS
   `$LED/Count` (the app sets the count there; it resizes on the next frame), so
   editing the file does nothing on a table whose count was set — same shape as
-  `hostname`/`$Hostname`. `color_order` is likewise only the default of the NVS
+  `hostname`/`$Hostname`. `data_pin` is the factory pin of the NVS `$LED/Pin`
+  (read at boot; its own `Pin`, never swapped into `_data_pin`, so `$CD` keeps the
+  factory pin; only free, non-strapping output GPIOs, listed as `LED/Pins` in
+  `/sand_settings`). `color_order` is likewise only the default of the NVS
   `$LED/Order` (the app's Settings › LED strip picker; swapped on the next frame,
   reallocating the wire buffer for 3 <-> 4 bytes/pixel), and both `num_leds` and
   `color_order` are hidden from runtime `$/leds/...` writes, which skipped the
