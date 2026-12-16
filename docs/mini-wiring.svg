@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1330" viewBox="0 0 1680 1330" font-family="Arial, Helvetica, sans-serif">
-<rect width="1680" height="1330" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1420" viewBox="0 0 1680 1420" font-family="Arial, Helvetica, sans-serif">
+<rect width="1680" height="1420" fill="#ffffff"/>
 <text x="1110" y="62" font-size="34" text-anchor="middle" font-weight="bold" fill="#1d232b" >Dune Weaver Mini wiring</text>
 <text x="1110" y="96" font-size="18" text-anchor="middle" font-weight="normal" fill="#555" >ESP32 DevKit + 2x 28BYJ-48 / ULN2003 + optional WS2812 / SK6812 (RGBW) LED strip</text>
 <rect x="650" y="160" width="300" height="800" rx="14" fill="#1b4965" stroke="#0d2c3d" stroke-width="3"/>
@@ -177,8 +177,8 @@
 <rect x="136" y="217" width="14" height="12" fill="#222"/>
 <text x="156" y="228" font-size="11" text-anchor="start" font-weight="bold" fill="#333" >GND</text>
 <polyline points="136,205 110,205 110,140 610,140 610,440 641,440" fill="none" stroke="#9b5de5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="286" y="128" width="104" height="24" rx="4" fill="#fff" stroke="#9b5de5" stroke-width="2"/>
-<text x="338" y="145" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5de5" >330 Ω (opt.)</text>
+<rect x="130" y="128" width="104" height="24" rx="4" fill="#fff" stroke="#9b5de5" stroke-width="2"/>
+<text x="182" y="145" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5de5" >330 Ω (opt.)</text>
 <text x="618" y="426" font-size="12" text-anchor="start" font-weight="normal" fill="#1d232b" ></text>
 <polyline points="30,1010 1500,1010" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="84,1035 1480,1035" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
@@ -191,6 +191,8 @@
 <rect x="48" y="312" width="18" height="36" rx="3" fill="#264653"/>
 <circle cx="30" cy="330" r="6" fill="#d62828"/>
 <circle cx="84" cy="330" r="6" fill="#222"/>
+<text x="39" y="322" font-size="14" text-anchor="middle" font-weight="bold" fill="#d62828" >+</text>
+<text x="76" y="322" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" >−</text>
 <text x="57" y="372" font-size="12" text-anchor="middle" font-weight="bold" fill="#264653" >1000 µF</text>
 <text x="57" y="388" font-size="12" text-anchor="middle" font-weight="normal" fill="#264653" >(opt.)</text>
 <polyline points="340,760 340,1010" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -207,7 +209,7 @@
 <circle cx="618" cy="1035" r="6" fill="#222"/>
 <rect x="640" y="1095" width="320" height="80" rx="10" fill="#343a40"/>
 <text x="800" y="1132" font-size="20" text-anchor="middle" font-weight="bold" fill="#fff" >5 V power supply</text>
-<text x="800" y="1156" font-size="14" text-anchor="middle" font-weight="normal" fill="#ced4da" >3 A recommended with LEDs</text>
+<text x="800" y="1156" font-size="14" text-anchor="middle" font-weight="normal" fill="#ced4da" >regulated; 4 A for up to 30 LEDs</text>
 <polyline points="740,1095 740,1010" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="740" cy="1010" r="6" fill="#d62828"/>
 <polyline points="860,1095 860,1035" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
@@ -215,8 +217,11 @@
 <text x="1510" y="1016" font-size="16" text-anchor="start" font-weight="bold" fill="#d62828" >5 V</text>
 <text x="1490" y="1041" font-size="16" text-anchor="start" font-weight="bold" fill="#222" >GND (all grounds joined)</text>
 <text x="60" y="1222" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Theta ULN2003: IN1→GPIO14, IN2→GPIO12, IN3→GPIO26, IN4→GPIO27.   Rho ULN2003: IN1→GPIO16, IN2→GPIO17, IN3→GPIO18, IN4→GPIO19.</text>
-<text x="60" y="1244" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• LED data → GPIO32. Power the strip from the 5 V supply, never from the ESP32's 3V3 pin. The strip's GND must be joined to the ESP32's GND.</text>
-<text x="60" y="1266" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• RGBW strip (SK6812): set the strip's color order to GRBW in the app (Settings › LED strip). Set the LED count there too.</text>
-<text x="60" y="1288" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Optional but recommended: a 330 Ω resistor in the data line near the strip, and a 1000 µF capacitor across the strip's 5 V and GND.</text>
-<text x="60" y="1310" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• USB power alone is enough to test the motors. With LEDs, feed the 5 V supply into the ESP32's 5V pin, and unplug it while flashing over USB.</text>
+<text x="60" y="1244" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• LED data → GPIO32. Power the strip from the 5 V supply, never from the ESP32's 3V3 pin. Join the strip's GND to the ESP32's GND.</text>
+<text x="60" y="1266" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• RGBW strip (SK6812): set the color order to GRBW in the app (Settings › LED strip), and set the LED count there too.</text>
+<text x="60" y="1288" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Optional: 330 Ω resistor in the data line at the strip; 1000 µF capacitor (10 V or more, + to 5 V) across the strip's input.</text>
+<text x="60" y="1310" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• If the strip flickers or shows wrong colors, add a 74AHCT125 level shifter, powered from 5 V, between GPIO32 and DIN.</text>
+<text x="60" y="1332" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Supply: allow ~60 mA per RGB LED or ~80 mA per RGBW LED at full white, plus 1 A for the ESP32 and motors.</text>
+<text x="60" y="1354" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Never power the ESP32 from USB and the 5 V supply at once: disconnect the supply's wire to the 5V pin before plugging in USB.</text>
+<text x="60" y="1376" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• GPIO12 is a boot-mode pin: the ULN2003 input is fine there, but don't add a pull-up to it.</text>
 </svg>

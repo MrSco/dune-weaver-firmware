@@ -1,7 +1,7 @@
 # Generates docs/mini-wiring.svg: python3 tools/gen_mini_wiring.py docs/mini-wiring.svg
-# Render the PNG with headless Chrome: chrome --headless=new --window-size=1680,1330 --screenshot=docs/mini-wiring.png docs/mini-wiring.svg
+# Render the PNG with headless Chrome: chrome --headless=new --window-size=1680,1420 --screenshot=docs/mini-wiring.png docs/mini-wiring.svg
 import sys
-W,H=1680,1330
+W,H=1680,1420
 o=[]
 def a(s): o.append(s)
 def t(x,y,s,size=18,anchor="start",weight="normal",fill="#1d232b",style=""):
@@ -106,8 +106,8 @@ for n,c,y in pads:
 # DIN route above strip -> GPIO32
 y=sy0+30
 line([(sx0-14,y),(110,y),(110,140),(610,140),(610,L["32"]),(bx0-9,L["32"])],LED,4)
-a(f'<rect x="{286}" y="{128}" width="104" height="24" rx="4" fill="#fff" stroke="{LED}" stroke-width="2"/>')
-t(338,145,"330 Ω (opt.)",13,"middle",fill=LED,weight="bold")
+a(f'<rect x="{130}" y="{128}" width="104" height="24" rx="4" fill="#fff" stroke="{LED}" stroke-width="2"/>')
+t(182,145,"330 Ω (opt.)",13,"middle",fill=LED,weight="bold")
 t(618,L["32"]-14,"",12)
 # bus
 RB,BB=1010,1035
@@ -118,6 +118,8 @@ line([(sx0-14,sy0+48),(84,sy0+48),(84,BB)],BLK,4); dot(84,BB,BLK)
 line([(30,330),(48,330)],"#264653",3); line([(66,330),(84,330)],"#264653",3)
 a(f'<rect x="48" y="312" width="18" height="36" rx="3" fill="#264653"/>')
 dot(30,330,RED); dot(84,330,BLK)
+t(39,322,"+",14,"middle",fill=RED,weight="bold")
+t(76,322,"−",14,"middle",fill=BLK,weight="bold")
 t(57,372,"1000 µF",12,"middle",fill="#264653",weight="bold")
 t(57,388,"(opt.)",12,"middle",fill="#264653")
 # ULN power
@@ -131,17 +133,20 @@ line([(bx0-9,gy),(618,gy),(618,BB)],BLK,4); dot(618,BB,BLK)
 # supply
 a(f'<rect x="640" y="1095" width="320" height="80" rx="10" fill="#343a40"/>')
 t(800,1132,"5 V power supply",20,"middle","bold","#fff")
-t(800,1156,"3 A recommended with LEDs",14,"middle",fill="#ced4da")
+t(800,1156,"regulated; 4 A for up to 30 LEDs",14,"middle",fill="#ced4da")
 line([(740,1095),(740,RB)],RED,6); dot(740,RB,RED)
 line([(860,1095),(860,BB)],BLK,6); dot(860,BB,BLK)
 t(1510,RB+6,"5 V",16,weight="bold",fill=RED); t(1490,BB+6,"GND (all grounds joined)",16,weight="bold",fill=BLK)
 # notes
 notes=[
  "• Theta ULN2003: IN1→GPIO14, IN2→GPIO12, IN3→GPIO26, IN4→GPIO27.   Rho ULN2003: IN1→GPIO16, IN2→GPIO17, IN3→GPIO18, IN4→GPIO19.",
- "• LED data → GPIO32. Power the strip from the 5 V supply, never from the ESP32's 3V3 pin. The strip's GND must be joined to the ESP32's GND.",
- "• RGBW strip (SK6812): set the strip's color order to GRBW in the app (Settings › LED strip). Set the LED count there too.",
- "• Optional but recommended: a 330 Ω resistor in the data line near the strip, and a 1000 µF capacitor across the strip's 5 V and GND.",
- "• USB power alone is enough to test the motors. With LEDs, feed the 5 V supply into the ESP32's 5V pin, and unplug it while flashing over USB.",
+ "• LED data → GPIO32. Power the strip from the 5 V supply, never from the ESP32's 3V3 pin. Join the strip's GND to the ESP32's GND.",
+ "• RGBW strip (SK6812): set the color order to GRBW in the app (Settings › LED strip), and set the LED count there too.",
+ "• Optional: 330 Ω resistor in the data line at the strip; 1000 µF capacitor (10 V or more, + to 5 V) across the strip's input.",
+ "• If the strip flickers or shows wrong colors, add a 74AHCT125 level shifter, powered from 5 V, between GPIO32 and DIN.",
+ "• Supply: allow ~60 mA per RGB LED or ~80 mA per RGBW LED at full white, plus 1 A for the ESP32 and motors.",
+ "• Never power the ESP32 from USB and the 5 V supply at once: disconnect the supply's wire to the 5V pin before plugging in USB.",
+ "• GPIO12 is a boot-mode pin: the ULN2003 input is fine there, but don't add a pull-up to it.",
 ]
 for i,n in enumerate(notes): t(60,1222+i*22,n,15,fill="#333")
 a('</svg>')
