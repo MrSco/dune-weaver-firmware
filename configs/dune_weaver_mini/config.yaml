@@ -79,6 +79,15 @@ playlist:
   clear_from_in: /patterns/clear_from_in.thr
   clear_from_out: /patterns/clear_from_out.thr
   clear_sideway: /patterns/clear_sideway.thr
+# Optional WS2812/SK6812 strip: data on gpio.32 (free on the Mini),
+# 5 V and GND from the supply, GND shared with the ESP32. No strip
+# attached is harmless. num_leds and color_order are only defaults:
+# the app sets $LED/Count and $LED/Order (GRBW etc. for RGBW strips).
+leds:
+  data_pin: gpio.32
+  num_leds: 30
+  color_order: GRB
+  frame_ms: 33
 time:
   ntp: true
   server: pool.ntp.org

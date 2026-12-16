@@ -29,6 +29,16 @@ this fork is not supported by the Dune Weaver team. What it adds:
   ([`configs/dune_weaver_mini/config.yaml`](configs/dune_weaver_mini/config.yaml)):
   the stock Mini pins and steps/mm, ThetaRho kinematics, and crash homing at
   startup.
+- **Optional LED strip** (WS2812B, or SK6812 RGBW) with its data line on GPIO32.
+  Set the LED count and color order (`GRBW` for RGBW) in the app. Wiring for the
+  motors, the strip and power:
+  [`docs/mini-wiring.png`](docs/mini-wiring.png). A Mini installed before this
+  change keeps its old `config.yaml` through over-the-air updates, so add the
+  `leds:` section from
+  [`configs/dune_weaver_mini/config.yaml`](configs/dune_weaver_mini/config.yaml)
+  to the table's config and restart it.
+
+![Dune Weaver Mini wiring](docs/mini-wiring.png)
 
 The table only holds the patterns it is about to play, so it needs the host app
 from the companion fork

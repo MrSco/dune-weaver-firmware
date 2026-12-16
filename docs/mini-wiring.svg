@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1420" viewBox="0 0 1680 1420" font-family="Arial, Helvetica, sans-serif">
+<rect width="1680" height="1420" fill="#ffffff"/>
+<text x="1110" y="62" font-size="34" text-anchor="middle" font-weight="bold" fill="#1d232b" >Dune Weaver Mini wiring</text>
+<text x="1110" y="96" font-size="18" text-anchor="middle" font-weight="normal" fill="#555" >ESP32 DevKit + 2x 28BYJ-48 / ULN2003 + optional WS2812 / SK6812 (RGBW) LED strip</text>
+<rect x="650" y="160" width="300" height="800" rx="14" fill="#1b4965" stroke="#0d2c3d" stroke-width="3"/>
+<rect x="725" y="178" width="150" height="120" rx="6" fill="#c9ced6" stroke="#7a8490" stroke-width="2"/>
+<text x="800" y="230" font-size="17" text-anchor="middle" font-weight="bold" fill="#333" >ESP32-WROOM</text>
+<text x="800" y="255" font-size="15" text-anchor="middle" font-weight="normal" fill="#333" >module</text>
+<text x="800" y="560" font-size="30" text-anchor="middle" font-weight="bold" fill="#fff" >ESP32</text>
+<text x="800" y="592" font-size="22" text-anchor="middle" font-weight="normal" fill="#fff" >DevKit</text>
+<text x="800" y="622" font-size="16" text-anchor="middle" font-weight="normal" fill="#cfe3f0" >(Freenove WROOM)</text>
+<rect x="765" y="930" width="70" height="30" rx="4" fill="#9aa3ad"/>
+<text x="800" y="984" font-size="15" text-anchor="middle" font-weight="normal" fill="#555" >USB</text>
+<rect x="641" y="191" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="206" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >3V3</text>
+<rect x="641" y="231" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="246" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >EN</text>
+<rect x="641" y="271" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="286" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >VP</text>
+<rect x="641" y="311" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="326" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >VN</text>
+<rect x="641" y="351" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="366" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >34</text>
+<rect x="641" y="391" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="406" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >35</text>
+<rect x="641" y="431" width="18" height="18" rx="3" fill="#9b5de5" stroke="#0d2c3d"/>
+<text x="668" y="446" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >GPIO32</text>
+<rect x="641" y="471" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="486" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >33</text>
+<rect x="641" y="511" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="526" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >25</text>
+<rect x="641" y="551" width="18" height="18" rx="3" fill="#2a9d8f" stroke="#0d2c3d"/>
+<text x="668" y="566" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >GPIO26</text>
+<rect x="641" y="591" width="18" height="18" rx="3" fill="#3a86ff" stroke="#0d2c3d"/>
+<text x="668" y="606" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >GPIO27</text>
+<rect x="641" y="631" width="18" height="18" rx="3" fill="#f77f00" stroke="#0d2c3d"/>
+<text x="668" y="646" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >GPIO14</text>
+<rect x="641" y="671" width="18" height="18" rx="3" fill="#e9c46a" stroke="#0d2c3d"/>
+<text x="668" y="686" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >GPIO12</text>
+<rect x="641" y="711" width="18" height="18" rx="3" fill="#222" stroke="#0d2c3d"/>
+<text x="668" y="726" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >GND</text>
+<rect x="641" y="751" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="766" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >13</text>
+<rect x="641" y="791" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="806" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >D2</text>
+<rect x="641" y="831" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="846" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >D3</text>
+<rect x="641" y="871" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="668" y="886" font-size="15" text-anchor="start" font-weight="normal" fill="#9fb8c8" >CMD</text>
+<rect x="641" y="911" width="18" height="18" rx="3" fill="#d62828" stroke="#0d2c3d"/>
+<text x="668" y="926" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >5V</text>
+<rect x="941" y="191" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="206" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >GND</text>
+<rect x="941" y="231" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="246" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >23</text>
+<rect x="941" y="271" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="286" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >22</text>
+<rect x="941" y="311" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="326" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >TX</text>
+<rect x="941" y="351" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="366" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >RX</text>
+<rect x="941" y="391" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="406" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >21</text>
+<rect x="941" y="431" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="446" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >GND</text>
+<rect x="941" y="471" width="18" height="18" rx="3" fill="#3a86ff" stroke="#0d2c3d"/>
+<text x="932" y="486" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >GPIO19</text>
+<rect x="941" y="511" width="18" height="18" rx="3" fill="#2a9d8f" stroke="#0d2c3d"/>
+<text x="932" y="526" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >GPIO18</text>
+<rect x="941" y="551" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="566" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >5</text>
+<rect x="941" y="591" width="18" height="18" rx="3" fill="#e9c46a" stroke="#0d2c3d"/>
+<text x="932" y="606" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >GPIO17</text>
+<rect x="941" y="631" width="18" height="18" rx="3" fill="#f77f00" stroke="#0d2c3d"/>
+<text x="932" y="646" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >GPIO16</text>
+<rect x="941" y="671" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="686" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >4</text>
+<rect x="941" y="711" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="726" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >0</text>
+<rect x="941" y="751" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="766" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >2</text>
+<rect x="941" y="791" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="806" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >15</text>
+<rect x="941" y="831" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="846" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >D1</text>
+<rect x="941" y="871" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="886" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >D0</text>
+<rect x="941" y="911" width="18" height="18" rx="3" fill="#e5e5e5" stroke="#0d2c3d"/>
+<text x="932" y="926" font-size="15" text-anchor="end" font-weight="normal" fill="#9fb8c8" >CLK</text>
+<text x="800" y="910" font-size="13" text-anchor="middle" font-weight="normal" fill="#cfe3f0" >pin order varies by board:</text>
+<text x="800" y="926" font-size="13" text-anchor="middle" font-weight="normal" fill="#cfe3f0" >follow the printed labels</text>
+<rect x="280" y="480" width="190" height="280" rx="10" fill="#2d6a4f" stroke="#1b4332" stroke-width="3"/>
+<rect x="335" y="570" width="80" height="110" rx="4" fill="#111"/>
+<text x="375" y="630" font-size="14" text-anchor="middle" font-weight="bold" fill="#ddd" >ULN2003</text>
+<text x="375.0" y="515" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >Theta motor</text>
+<text x="375.0" y="538" font-size="15" text-anchor="middle" font-weight="normal" fill="#d8f3dc" >(rotation, X)</text>
+<rect x="462" y="532" width="16" height="16" rx="3" fill="#f77f00" stroke="#1b4332"/>
+<text x="454" y="545" font-size="15" text-anchor="end" font-weight="bold" fill="#fff" >IN1</text>
+<rect x="462" y="572" width="16" height="16" rx="3" fill="#e9c46a" stroke="#1b4332"/>
+<text x="454" y="585" font-size="15" text-anchor="end" font-weight="bold" fill="#fff" >IN2</text>
+<rect x="462" y="612" width="16" height="16" rx="3" fill="#2a9d8f" stroke="#1b4332"/>
+<text x="454" y="625" font-size="15" text-anchor="end" font-weight="bold" fill="#fff" >IN3</text>
+<rect x="462" y="652" width="16" height="16" rx="3" fill="#3a86ff" stroke="#1b4332"/>
+<text x="454" y="665" font-size="15" text-anchor="end" font-weight="bold" fill="#fff" >IN4</text>
+<rect x="332" y="752" width="16" height="16" rx="3" fill="#d62828" stroke="#1b4332"/>
+<text x="340" y="742" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff" >+</text>
+<rect x="402" y="752" width="16" height="16" rx="3" fill="#222" stroke="#1b4332"/>
+<text x="410" y="742" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff" >−</text>
+<rect x="1230" y="480" width="190" height="280" rx="10" fill="#2d6a4f" stroke="#1b4332" stroke-width="3"/>
+<rect x="1285" y="570" width="80" height="110" rx="4" fill="#111"/>
+<text x="1325" y="630" font-size="14" text-anchor="middle" font-weight="bold" fill="#ddd" >ULN2003</text>
+<text x="1325.0" y="515" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >Rho motor</text>
+<text x="1325.0" y="538" font-size="15" text-anchor="middle" font-weight="normal" fill="#d8f3dc" >(in / out, Y)</text>
+<rect x="1222" y="532" width="16" height="16" rx="3" fill="#f77f00" stroke="#1b4332"/>
+<text x="1246" y="545" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >IN1</text>
+<rect x="1222" y="572" width="16" height="16" rx="3" fill="#e9c46a" stroke="#1b4332"/>
+<text x="1246" y="585" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >IN2</text>
+<rect x="1222" y="612" width="16" height="16" rx="3" fill="#2a9d8f" stroke="#1b4332"/>
+<text x="1246" y="625" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >IN3</text>
+<rect x="1222" y="652" width="16" height="16" rx="3" fill="#3a86ff" stroke="#1b4332"/>
+<text x="1246" y="665" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >IN4</text>
+<rect x="1282" y="752" width="16" height="16" rx="3" fill="#d62828" stroke="#1b4332"/>
+<text x="1290" y="742" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff" >+</text>
+<rect x="1352" y="752" width="16" height="16" rx="3" fill="#222" stroke="#1b4332"/>
+<text x="1360" y="742" font-size="22" text-anchor="middle" font-weight="bold" fill="#fff" >−</text>
+<polyline points="165,640 280,640" fill="none" stroke="#666" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,624 280,624" fill="none" stroke="#3a86ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,632 280,632" fill="none" stroke="#ff66c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,640 280,640" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,648 280,648" fill="none" stroke="#f77f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165,656 280,656" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="165" cy="640" r="62" fill="#4d7ebf" stroke="#2a4d7a" stroke-width="3"/>
+<circle cx="165" cy="640" r="16" fill="#ddd" stroke="#888" stroke-width="2"/>
+<text x="165" y="732" font-size="16" text-anchor="middle" font-weight="bold" fill="#1d232b" >28BYJ-48</text>
+<text x="165" y="752" font-size="14" text-anchor="middle" font-weight="normal" fill="#555" >plug into ULN socket</text>
+<polyline points="1545,640 1420,640" fill="none" stroke="#666" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1545,624 1420,624" fill="none" stroke="#3a86ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1545,632 1420,632" fill="none" stroke="#ff66c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1545,640 1420,640" fill="none" stroke="#e9c46a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1545,648 1420,648" fill="none" stroke="#f77f00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1545,656 1420,656" fill="none" stroke="#d62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1545" cy="640" r="62" fill="#4d7ebf" stroke="#2a4d7a" stroke-width="3"/>
+<circle cx="1545" cy="640" r="16" fill="#ddd" stroke="#888" stroke-width="2"/>
+<text x="1545" y="732" font-size="16" text-anchor="middle" font-weight="bold" fill="#1d232b" >28BYJ-48</text>
+<text x="1545" y="752" font-size="14" text-anchor="middle" font-weight="normal" fill="#555" >plug into ULN socket</text>
+<polyline points="470,540 520,540 520,640 641,640" fill="none" stroke="#f77f00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="470,580 545,580 545,680 641,680" fill="none" stroke="#e9c46a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="470,620 570,620 570,560 641,560" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="470,660 595,660 595,600 641,600" fill="none" stroke="#3a86ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1230,540 1180,540 1180,640 959,640" fill="none" stroke="#f77f00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1230,580 1155,580 1155,600 959,600" fill="none" stroke="#e9c46a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1230,620 1130,620 1130,520 959,520" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1230,660 1105,660 1105,480 959,480" fill="none" stroke="#3a86ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="150" y="175" width="410" height="60" rx="6" fill="#f4f1de" stroke="#b5a98a" stroke-width="2"/>
+<rect x="195" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="210" cy="204" r="8" fill="#ff595e"/>
+<rect x="243" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="258" cy="204" r="8" fill="#ffca3a"/>
+<rect x="291" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="306" cy="204" r="8" fill="#8ac926"/>
+<rect x="339" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="354" cy="204" r="8" fill="#1982c4"/>
+<rect x="387" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="402" cy="204" r="8" fill="#6a4c93"/>
+<rect x="435" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="450" cy="204" r="8" fill="#ff595e"/>
+<rect x="483" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="498" cy="204" r="8" fill="#ffca3a"/>
+<rect x="531" y="189" width="30" height="30" rx="4" fill="#fff" stroke="#999"/>
+<circle cx="546" cy="204" r="8" fill="#8ac926"/>
+<text x="355" y="263" font-size="16" text-anchor="middle" font-weight="bold" fill="#1d232b" >LED strip (optional)  WS2812B or SK6812 RGBW, 5 V</text>
+<text x="355" y="283" font-size="13" text-anchor="middle" font-weight="normal" fill="#555" >wire the DIN end (input arrow on the strip), not the DOUT end</text>
+<rect x="136" y="181" width="14" height="12" fill="#d62828"/>
+<text x="156" y="192" font-size="11" text-anchor="start" font-weight="bold" fill="#333" >+5V</text>
+<rect x="136" y="199" width="14" height="12" fill="#9b5de5"/>
+<text x="156" y="210" font-size="11" text-anchor="start" font-weight="bold" fill="#333" >DIN</text>
+<rect x="136" y="217" width="14" height="12" fill="#222"/>
+<text x="156" y="228" font-size="11" text-anchor="start" font-weight="bold" fill="#333" >GND</text>
+<polyline points="136,205 110,205 110,140 610,140 610,440 641,440" fill="none" stroke="#9b5de5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="130" y="128" width="104" height="24" rx="4" fill="#fff" stroke="#9b5de5" stroke-width="2"/>
+<text x="182" y="145" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5de5" >330 Ω (opt.)</text>
+<text x="618" y="426" font-size="12" text-anchor="start" font-weight="normal" fill="#1d232b" ></text>
+<polyline points="30,1010 1500,1010" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="84,1035 1480,1035" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="136,187 30,187 30,1010" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="30" cy="1010" r="6" fill="#d62828"/>
+<polyline points="136,223 84,223 84,1035" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="84" cy="1035" r="6" fill="#222"/>
+<polyline points="30,330 48,330" fill="none" stroke="#264653" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="66,330 84,330" fill="none" stroke="#264653" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="48" y="312" width="18" height="36" rx="3" fill="#264653"/>
+<circle cx="30" cy="330" r="6" fill="#d62828"/>
+<circle cx="84" cy="330" r="6" fill="#222"/>
+<text x="39" y="322" font-size="14" text-anchor="middle" font-weight="bold" fill="#d62828" >+</text>
+<text x="76" y="322" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" >−</text>
+<text x="57" y="372" font-size="12" text-anchor="middle" font-weight="bold" fill="#264653" >1000 µF</text>
+<text x="57" y="388" font-size="12" text-anchor="middle" font-weight="normal" fill="#264653" >(opt.)</text>
+<polyline points="340,760 340,1010" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="340" cy="1010" r="6" fill="#d62828"/>
+<polyline points="410,760 410,1035" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="410" cy="1035" r="6" fill="#222"/>
+<polyline points="1290,760 1290,1010" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1290" cy="1010" r="6" fill="#d62828"/>
+<polyline points="1360,760 1360,1035" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1360" cy="1035" r="6" fill="#222"/>
+<polyline points="641,920 632,920 632,1010" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="632" cy="1010" r="6" fill="#d62828"/>
+<polyline points="641,720 618,720 618,1035" fill="none" stroke="#222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="618" cy="1035" r="6" fill="#222"/>
+<rect x="640" y="1095" width="320" height="80" rx="10" fill="#343a40"/>
+<text x="800" y="1132" font-size="20" text-anchor="middle" font-weight="bold" fill="#fff" >5 V power supply</text>
+<text x="800" y="1156" font-size="14" text-anchor="middle" font-weight="normal" fill="#ced4da" >regulated; 4 A for up to 30 LEDs</text>
+<polyline points="740,1095 740,1010" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="740" cy="1010" r="6" fill="#d62828"/>
+<polyline points="860,1095 860,1035" fill="none" stroke="#222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="860" cy="1035" r="6" fill="#222"/>
+<text x="1510" y="1016" font-size="16" text-anchor="start" font-weight="bold" fill="#d62828" >5 V</text>
+<text x="1490" y="1041" font-size="16" text-anchor="start" font-weight="bold" fill="#222" >GND (all grounds joined)</text>
+<text x="60" y="1222" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Theta ULN2003: IN1→GPIO14, IN2→GPIO12, IN3→GPIO26, IN4→GPIO27.   Rho ULN2003: IN1→GPIO16, IN2→GPIO17, IN3→GPIO18, IN4→GPIO19.</text>
+<text x="60" y="1244" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• LED data → GPIO32. Power the strip from the 5 V supply, never from the ESP32's 3V3 pin. Join the strip's GND to the ESP32's GND.</text>
+<text x="60" y="1266" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• RGBW strip (SK6812): set the color order to GRBW in the app (Settings › LED strip), and set the LED count there too.</text>
+<text x="60" y="1288" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Optional: 330 Ω resistor in the data line at the strip; 1000 µF capacitor (10 V or more, + to 5 V) across the strip's input.</text>
+<text x="60" y="1310" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• If the strip flickers or shows wrong colors, add a 74AHCT125 level shifter, powered from 5 V, between GPIO32 and DIN.</text>
+<text x="60" y="1332" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Supply: allow ~60 mA per RGB LED or ~80 mA per RGBW LED at full white, plus 1 A for the ESP32 and motors.</text>
+<text x="60" y="1354" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• Never power the ESP32 from USB and the 5 V supply at once: disconnect the supply's wire to the 5V pin before plugging in USB.</text>
+<text x="60" y="1376" font-size="15" text-anchor="start" font-weight="normal" fill="#333" >• GPIO12 is a boot-mode pin: the ULN2003 input is fine there, but don't add a pull-up to it.</text>
+</svg>
